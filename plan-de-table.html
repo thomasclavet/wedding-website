@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clara &amp; Thomas</title>
+  <meta name="description" content="Notre mariage, novembre 2027">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css">
+  <script src="main.js" defer></script>
+</head>
+<body class="subpage" data-title="seating.heading">
+  <noscript><p class="noscript">Activez JavaScript pour afficher cette page.</p></noscript>
+
+  <header class="masthead">
+    <a class="home" href="index.html"><span data-text="names.0" data-balloon></span> <span class="home__amp" data-text="ampersand" data-balloon></span> <span data-text="names.1" data-balloon></span></a>
+  </header>
+
+  <main>
+    <section class="seating" aria-labelledby="seating-heading">
+      <div class="seating__head">
+        <h1 class="seating__heading" id="seating-heading" data-text="seating.heading"></h1>
+        <p class="seating__note" data-text="seating.note"></p>
+        <form class="seating__find" role="search">
+          <label class="field">
+            <span class="field__label" data-text="seating.find"></span>
+            <input class="field__input" type="search" name="place" autocomplete="off" enterkeyhint="search">
+          </label>
+          <p class="seating__result" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div class="plan">
+        <span class="table__top" aria-hidden="true"></span>
+        <ol class="table"></ol>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

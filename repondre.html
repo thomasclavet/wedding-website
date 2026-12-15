@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clara &amp; Thomas</title>
+  <meta name="description" content="Notre mariage, novembre 2027">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" async></script>
+  <script src="main.js" defer></script>
+</head>
+<body class="subpage" data-title="rsvp.heading">
+  <noscript><p class="noscript">Activez JavaScript pour afficher cette page.</p></noscript>
+
+  <header class="masthead masthead--mice">
+    <a class="home" href="index.html"><span data-text="names.0" data-balloon></span> <span class="home__amp" data-text="ampersand" data-balloon></span> <span data-text="names.1" data-balloon></span></a>
+    <img class="masthead__mice" src="assets/keepsakes/souris.webp" alt="" width="520" height="448" decoding="async">   <!-- the mice, standing behind your names -->
+  </header>
+
+  <main>
+    <section class="reply" data-label="rsvp.heading">
+      <div class="reply__desk">   <!-- the card, with the swallow perched on its corner -->
+        <form class="reply__card">
+      
+          <label class="field">
+            <span class="field__label" data-text="rsvp.fields.name"></span>
+            <input class="field__input" name="nom" data-placeholder="rsvp.hints.name" required autocomplete="name">
+          </label>
+  
+          <fieldset class="field field--choices">
+            <legend class="visually-hidden" data-text="rsvp.fields.attending"></legend>
+            <label class="choice"><input type="radio" name="presence" value="oui" required><span data-text="rsvp.fields.yes"></span></label>
+            <label class="choice"><input type="radio" name="presence" value="non"><span data-text="rsvp.fields.no"></span></label>
+          </fieldset>
+  
+          <div class="reply__coming">
+            <label class="field field--short">
+              <span class="field__label" data-text="rsvp.fields.guests"></span>
+              <input class="field__input" type="number" name="personnes" min="1" max="12" value="1" inputmode="numeric">
+            </label>
+            <label class="choice"><input type="checkbox" name="enfants" value="oui"><span data-text="rsvp.fields.kids"></span></label>
+            <label class="field">
+              <span class="field__label" data-text="rsvp.fields.diet"></span>
+              <input class="field__input" name="regime" data-placeholder="rsvp.hints.diet">
+            </label>
+            <label class="field">
+              <span class="field__label" data-text="rsvp.fields.song"></span>
+              <input class="field__input" name="chanson" data-placeholder="rsvp.hints.song">
+            </label>
+          </div>
+  
+          <label class="field">
+            <span class="field__label" data-text="rsvp.fields.note"></span>
+            <textarea class="field__input" name="mot" rows="2" data-placeholder="rsvp.hints.note"></textarea>
+          </label>
+  
+          <button class="button button--send" type="submit" data-text="rsvp.send" data-balloon></button>
+          <p class="reply__status" role="status" aria-live="polite"></p>
+        </form>
+        <img class="reply__bird" src="assets/keepsakes/oiseau.webp" alt="" width="640" height="466" decoding="async">   <!-- flies away once a reply is sent -->
+      </div>
+
+      <div class="reply__after">
+        <div class="keepsakes" aria-hidden="true" hidden>   <!-- a collage of keepsakes for the guests who are coming -->
+          <img class="keepsake keepsake--print k-photomaton" src="assets/keepsakes/photomaton.jpg" alt="" width="506" height="760" decoding="async" loading="lazy">
+          <img class="keepsake keepsake--print k-strip-1" src="assets/keepsakes/bandelette-1.jpg" alt="" width="171" height="900" decoding="async" loading="lazy">
+          <img class="keepsake keepsake--print k-strip-2" src="assets/keepsakes/bandelette-2.jpg" alt="" width="169" height="900" decoding="async" loading="lazy">
+          <img class="keepsake keepsake--print k-carte" src="assets/keepsakes/carte.jpg" alt="" width="645" height="760" decoding="async" loading="lazy">
+          <figure class="polaroid keepsake k-pol-sofa">
+            <div class="polaroid__photo"><img src="assets/keepsakes/sofa.jpg" alt="" width="800" height="800" decoding="async" loading="lazy"></div>
+            <figcaption class="polaroid__caption"></figcaption>
+          </figure>
+          <figure class="polaroid keepsake k-pol-her">
+            <div class="polaroid__photo"><img src="assets/her-photo.jpg" alt="" width="759" height="777" decoding="async" loading="lazy"></div>
+            <figcaption class="polaroid__caption"></figcaption>
+          </figure>
+          <figure class="polaroid keepsake k-pol-him">
+            <div class="polaroid__photo"><img src="assets/him-photo.jpg" alt="" width="759" height="777" decoding="async" loading="lazy"></div>
+            <figcaption class="polaroid__caption"></figcaption>
+          </figure>
+        </div>
+        <figure class="polaroid polaroid--merci" hidden>
+          <div class="polaroid__photo">
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-alt="rsvp.thanksAlt" alt="" width="759" height="777" decoding="async" loading="lazy">
+          </div>
+          <figcaption class="polaroid__caption" data-text="rsvp.thanksCaption"></figcaption>
+        </figure>
+        <p class="reply__thanks" data-text="rsvp.thanks" hidden></p>
+        <a class="reply__back detail__link" href="index.html" data-text="rsvp.back" hidden></a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

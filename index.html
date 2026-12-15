@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clara &amp; Thomas</title>
+  <meta name="description" content="Notre mariage, novembre 2027">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Loaded without blocking the page, so a slow or blocked font server never leaves it blank. -->
+  <link id="fonts" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" async></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" async></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <noscript><p class="noscript">Activez JavaScript pour afficher cette page.</p></noscript>
+
+  <main>
+    <section class="stage" aria-labelledby="names">
+      <h1 class="names" id="names">
+        <span class="names__line">
+          <span data-text="names.0" data-balloon></span>
+          <span class="names__amp" data-text="ampersand" data-balloon></span>
+          <span data-text="names.1" data-balloon></span>
+        </span>
+      </h1>
+
+      <div class="polaroids">
+        <figure class="polaroid polaroid--her">
+          <div class="polaroid__photo">
+            <img src="assets/her-photo.jpg" data-alt="photos.0.alt" alt="" width="759" height="777" decoding="async" fetchpriority="high">
+          </div>
+          <figcaption class="polaroid__caption" data-text="photos.0.caption"></figcaption>
+        </figure>
+
+        <figure class="polaroid polaroid--him">
+          <div class="polaroid__photo">
+            <img src="assets/him-photo.jpg" data-alt="photos.1.alt" alt="" width="759" height="777" decoding="async" fetchpriority="high">
+          </div>
+          <figcaption class="polaroid__caption" data-text="photos.1.caption"></figcaption>
+        </figure>
+
+        <figure class="polaroid polaroid--us">
+          <div class="polaroid__photo">
+            <!-- The real path is TOGETHER_PHOTO at the top of main.js; this is a 1x1 transparent placeholder. -->
+            <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-alt="together.alt" alt="" width="759" height="777" decoding="async" loading="lazy">
+          </div>
+          <figcaption class="polaroid__caption" data-text="together.caption"></figcaption>
+        </figure>
+      </div>
+
+      <button class="scroll-cue" type="button" data-label="scrollCue"><span class="scroll-cue__arrow"></span></button>
+
+      <section class="details" aria-labelledby="details-heading">
+        <h2 class="visually-hidden" id="details-heading" data-text="detailsHeading"></h2>
+        <dl class="details__list"></dl>
+      </section>
+    </section>
+  </main>
+
+  <footer class="closing">
+    <p class="closing__line" data-text="closing.line"></p>
+    <p class="closing__initials" data-text="closing.initials" data-balloon></p>
+  </footer>
+</body>
+</html>

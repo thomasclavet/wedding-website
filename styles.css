@@ -1,0 +1,985 @@
+/* Palette: black, off-white and one mid-gray. Nothing else. */
+:root {
+  --ink: #111111;
+  --paper: #f5f5f2;
+  --gray: #707070;                       /* mid-gray, 4.5:1 on the off-white for small labels */
+  --blue: #002fa7;                       /* International Klein Blue: what guests write on the reply card */
+  --undeveloped: rgb(17 17 17 / 0.82);   /* ink over paper: the flat dark gray of an undeveloped print */
+  --shadow: 0 2px 6px rgb(17 17 17 / 0.14);   /* paper lying on the table */
+  --hairline: rgb(17 17 17 / 0.12);
+  --rule: rgb(17 17 17 / 0.45);         /* the line you write on */
+  --font-text: 'Geist Mono', monospace;   /* every text */
+  --w: 280px;                            /* Polaroid width; layouts below override it */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  opacity: 0;
+  animation: show-anyway 0.6s 3s forwards;   /* if the script never runs, show the page anyway */
+}
+
+.ready body {
+  opacity: 1;
+  animation: none;
+  transition: opacity 0.6s ease;
+}
+
+@keyframes show-anyway { to { opacity: 1; } }
+
+[hidden] { display: none !important; }
+
+img { display: block; max-width: 100%; }
+
+a { -webkit-tap-highlight-color: transparent; }
+
+::selection { background-color: var(--ink); color: var(--paper); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.noscript { padding: 2rem; text-align: center; }
+
+/* ---------- Names ---------- */
+
+.names {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(1.5rem, min(5.2vw, 9svh), 4.75rem);   /* short landscape screens too */
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.names__line { display: inline-block; }
+
+/* Your names and initials, spelled with the balloon letters (assets/balloon, built in main.js). */
+.balloon {
+  display: inline-flex;
+  align-items: flex-end;
+  vertical-align: bottom;
+}
+
+.balloon__letter {
+  display: block;
+  width: auto;
+  height: 1em;
+  margin: 0 -0.03em;
+}
+
+.balloon__space { width: 0.3em; }
+
+.balloon__text {                         /* the same text, kept in the page but taking no room */
+  position: absolute;
+  font-size: 0;
+  line-height: 0;
+  white-space: nowrap;
+}
+
+.names__amp {
+  padding: 0 0.15em;
+  letter-spacing: 0;
+}
+
+@media (max-aspect-ratio: 4/5), (max-width: 767px) and (max-aspect-ratio: 5/4) {
+  .names__line > span { display: block; }   /* stacked lockup on portrait phones: NAME / & / NAME */
+  .names { font-size: 12vw; }
+  .names__amp { padding: 0.05em 0; }
+}
+
+/* ---------- Paper on the table: the Polaroid frames and the invitation card ---------- */
+
+.polaroid,
+.details,
+.reply__card,
+.keepsake--print {
+  background-color: var(--paper);
+  background-image: url("assets/grain.png");
+  background-size: 128px 128px;
+  box-shadow: var(--shadow);
+}
+
+/* ---------- Polaroid ---------- */
+
+.polaroid {
+  width: var(--w);
+  margin: 0;
+  padding: calc(var(--w) * 0.072) calc(var(--w) * 0.064) 0;   /* real Polaroid borders: thin top and sides */
+}
+
+.polaroid__photo {
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background-color: var(--undeveloped);
+}
+
+.polaroid__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.polaroid__caption {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: calc(var(--w) * 0.252);        /* bottom border ~3.5x the top, as on the real prints */
+  padding: 0 9%;
+  font-family: var(--font-text);
+  font-weight: 400;
+  font-size: calc(var(--w) * 0.075);
+  line-height: 1.05;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink);
+  transform: rotate(-1.5deg);
+}
+
+.scroll-cue {
+  display: none;                         /* only part of the scrolling story */
+  margin: 0;
+  border: 0;
+  background-color: transparent;
+  font-family: var(--font-text);
+  font-size: 0.875rem;
+  line-height: 1;
+  color: var(--gray);
+  text-align: center;
+}
+
+/* ---------- Details: an invitation card ---------- */
+
+.details {
+  padding: 40px;
+}
+
+.details__list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 40px;
+  margin: 0;
+}
+
+.detail__label {
+  margin: 0 0 4px;
+  font-weight: 400;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--gray);
+}
+
+.detail__value {
+  margin: 0;
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;               /* long addresses, links and emails wrap inside their column */
+}
+
+/* A subtitle per day (CONFIG: { day: '...' }), above that day's entries. */
+.details__day {
+  grid-column: 1 / -1;
+  margin: 8px 0 -8px;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+/* The last entry, a button alone: centred across the card, spelled in balloon letters. */
+.detail--action {
+  grid-column: 1 / -1;
+  display: grid;
+  justify-items: center;
+  padding-top: 8px;
+}
+
+.detail--action .detail__label {          /* kept for screen readers only */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.detail--action .detail__value { display: grid; justify-items: center; }
+
+.detail--action .button--balloon,
+.detail--action .button--balloon:hover,
+.detail--action .button--balloon:focus-visible {
+  margin: 0;
+  padding: 4px 8px;
+  border: 0;
+  background-color: transparent;
+  font-size: 2.25rem;
+  transition: transform 0.2s ease;
+}
+
+.detail--action .button--balloon:hover { transform: translateY(-2px); }
+.detail--action .button--balloon:active { transform: scale(0.98); }
+.detail--action .button--balloon:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+.detail__value .balloon { display: inline-flex; }   /* not stacked like the text lines */
+
+/* The first entry (the date) heads the card, across its full width, above a hairline. */
+.detail:first-child {
+  grid-column: 1 / -1;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.detail:first-child .detail__label { color: var(--gray); }
+
+.detail:first-child .detail__value {
+  font-weight: 400;
+  font-size: clamp(1.5rem, 4svh, 2rem);
+  line-height: 1.15;
+}
+
+.detail__value span { display: block; }
+
+.detail__link {
+  display: block;
+  width: fit-content;                    /* only the text is clickable */
+  max-width: 100%;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 12px 28px;
+  border: 1px solid var(--ink);
+  background-color: transparent;
+  color: var(--ink);
+  font-family: var(--font-text);         /* a <button> does not inherit the page font */
+  font-weight: 400;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-decoration: none;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.1s ease;
+}
+
+.button:active { transform: scale(0.98); }
+
+.button:hover,
+.button:focus-visible {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+
+.button:disabled {
+  border-color: var(--rule);
+  background-color: transparent;
+  color: var(--gray);
+  cursor: default;
+}
+
+.button:focus-visible,
+.detail__link:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+}
+
+/* ---------- Reply card ---------- */
+
+.reply {
+  display: grid;
+  grid-template-areas: "stack";
+  place-items: start center;             /* after a reply, the collage starts at the top, not mid-way down */
+  padding: 96px 6vw;
+  overflow-x: hidden;
+  overflow-x: clip;                      /* the merci Polaroid drops in tilted */
+}
+
+.reply > * { grid-area: stack; }
+
+.reply__card {
+  position: relative;
+  display: grid;
+  gap: 24px;
+  width: min(100%, 34rem);
+  padding: 40px;
+}
+
+.reply__coming { display: grid; gap: 24px; }
+
+.field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.field__label {
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.field__input {
+  width: 100%;
+  margin: 0;
+  padding: 0 0 4px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--ink);
+  font-family: var(--font-text);        /* a field does not inherit the page font */
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.25;
+  appearance: none;
+}
+
+textarea.field__input { resize: none; overflow: hidden; min-height: 64px; }   /* grows with the text (main.js) */
+
+/* On the reply card: no lines, no boxes; a grey hint shows where to write, answers come in Klein blue. */
+.reply__card .field__input {
+  padding: 4px 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--blue);
+  caret-color: var(--blue);
+}
+
+.reply__card .field__input::placeholder { color: var(--gray); opacity: 1; }
+.reply__card .field__input:focus,
+.reply__card .field__input:focus-visible { outline: none; }   /* the blue cursor shows where you type */
+.reply__card .field--short .field__input { width: 7ch; }
+
+.field--short .field__input { width: 6ch; }
+
+.field__input:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 4px;
+  border-bottom-color: var(--ink);
+}
+
+.field--choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  width: fit-content;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.choice input {
+  display: grid;
+  place-content: center;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background-color: transparent;
+  color: var(--ink);
+  appearance: none;
+  cursor: pointer;
+}
+
+.choice input::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--ink);
+  transform: scale(0);
+  transition: transform 0.12s ease;
+}
+
+.choice input:checked::before { transform: scale(1); }
+
+.choice input:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+
+.reply__card .button {
+  justify-self: start;
+  margin-top: 8px;
+  cursor: pointer;
+}
+
+
+
+.reply__status {
+  margin: -8px 0 0;
+  font-size: 0.9375rem;
+  color: var(--gray);
+}
+
+.reply__status:empty { display: none; }
+
+
+.reply__after {
+  display: grid;
+  justify-items: center;
+  gap: 40px;
+  pointer-events: none;
+}
+
+/* On the reply page, the two mice stand behind your names: their heads above the letters, the rest hidden. */
+.masthead.masthead--mice {                /* beats the general masthead rule below */
+  position: relative;
+  isolation: isolate;
+  padding-top: 88px;
+}
+
+.masthead--mice .home { position: relative; z-index: 1; }
+
+.masthead__mice {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 0;
+  width: auto;
+  height: 112px;
+  opacity: 0.75;                         /* the names read through */
+  translate: calc(-50% + var(--on-amp-x, 0px)) calc(-50% + var(--on-amp-y, 0px));   /* centred on the « & » between your names, both ways (main.js measures it) */
+  pointer-events: none;
+}
+
+/* The swallow hides behind the card, low down by the button; once a reply is sent it comes out and flies off (main.js). */
+.reply__desk {                          /* the card, with the swallow behind it */
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 34rem);
+}
+
+.reply__desk .reply__card { z-index: 1; width: 100%; }
+
+.reply__bird {
+  position: absolute;
+  bottom: 56px;
+  left: 50%;
+  z-index: 0;
+  width: 152px;
+  height: auto;
+  margin-left: -76px;                    /* centred without translate, which the flight animates */
+  pointer-events: none;
+}
+
+.reply__bird[hidden] { display: none; }
+
+/* Envoyer, in balloon letters, centred, without a box. */
+.reply__card .button--send,
+.reply__card .button--send:hover,
+.reply__card .button--send:focus-visible,
+.reply__card .button--send:disabled {
+  justify-self: center;
+  padding: 4px 8px;
+  border: 0;
+  background-color: transparent;
+  font-size: 2rem;
+  transition: transform 0.2s ease;
+}
+
+.reply__card .button--send:hover { transform: translateY(-2px); }
+.reply__card .button--send:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+.reply__card .button--send:disabled { opacity: 0.5; }
+
+/* While the reply is being sent, the balloon letters ripple like a wave instead of a « sending » text. */
+.reply__card .button--send.is-sending { opacity: 1; }
+.button--send.is-sending .balloon__letter { animation: wave 0.9s ease-in-out calc(var(--i) * 0.08s) infinite; }
+
+@keyframes wave {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button--send.is-sending .balloon__letter { animation: none; }
+}
+
+@media (max-width: 767px) {
+  .reply__bird { width: 112px; margin-left: -56px; }
+}
+
+/* The merci Polaroid, alone, for the guests who cannot come. */
+.polaroid--merci {
+  --w: clamp(220px, 60vw, 300px);
+  transform: rotate(-3deg);
+}
+
+/* For the guests who are coming: a collage of keepsakes, dropped onto the table one by one. */
+.keepsakes {
+  position: relative;
+  container-type: inline-size;
+  width: min(100vw - 32px, 920px);       /* its own width: the box around it only fits its content */
+  aspect-ratio: 16 / 10;
+}
+
+.keepsakes[hidden] { display: none; }
+
+.keepsake {
+  position: absolute;
+  left: calc(var(--kx) * 1%);
+  top: calc(var(--ky) * 1%);
+  z-index: var(--kz, 1);
+  width: calc(var(--kw) * 1cqi);
+  height: auto;
+  margin: 0;
+  translate: -50% -50%;
+  rotate: var(--kr, 0deg);
+}
+
+.keepsakes.is-settling .keepsake { animation: settle 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) var(--kd, 0s) both; }
+
+@keyframes settle { from { opacity: 0; transform: translateY(-28px) scale(1.04); } }   /* dropped onto the table */
+
+.keepsakes .polaroid { --w: calc(var(--kw) * 1cqi); width: var(--w); }   /* Polaroid frames keep their proportions */
+
+/*            across  down  size  tilt     delay   layer  (in %, % and % of the table's width) */
+.k-carte      { --kx: 50; --ky: 40; --kw: 18; --kr: 4deg;   --kd: 0s;    --kz: 0; }   /* the whole card, small, in the background */
+.k-photomaton { --kx: 29; --ky: 42; --kw: 20; --kr: -12deg; --kd: 0.1s;  --kz: 2; }
+.k-pol-sofa   { --kx: 71; --ky: 40; --kw: 19; --kr: 10deg;  --kd: 0.2s;  --kz: 2; }
+.k-pol-her    { --kx: 41; --ky: 72; --kw: 17; --kr: -9deg;  --kd: 0.3s;  --kz: 4; }
+.k-pol-him    { --kx: 58; --ky: 74; --kw: 17; --kr: 7deg;   --kd: 0.4s;  --kz: 5; }
+.k-strip-1    { --kx: 40; --ky: 32; --kw: 7;  --kr: -7deg;  --kd: 0.6s;  --kz: 8; }   /* the strips, in front */
+.k-strip-2    { --kx: 60; --ky: 35; --kw: 7;  --kr: 8deg;   --kd: 0.7s;  --kz: 8; }
+
+@media (max-width: 767px) {             /* phones: a taller table, the pieces only meet at their edges so no face is hidden */
+  .keepsakes { aspect-ratio: 3 / 5; }
+  .k-photomaton { --kx: 26; --ky: 17; --kw: 34; }
+  .k-pol-sofa   { --kx: 72; --ky: 15; --kw: 32; }
+  .k-carte      { --kx: 50; --ky: 40; --kw: 22; }
+  .k-strip-1    { --kx: 84; --ky: 36; --kw: 10; }
+  .k-strip-2    { --kx: 15; --ky: 50; --kw: 10; }
+  .k-pol-her    { --kx: 34; --ky: 66; --kw: 32; }
+  .k-pol-him    { --kx: 66; --ky: 80; --kw: 32; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .keepsakes.is-settling .keepsake { animation: none; }
+}
+
+.polaroid--merci .polaroid__photo { aspect-ratio: 1 / 1; }
+
+.reply__thanks {
+  max-width: 24ch;
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(1.125rem, 2.4vw, 1.375rem);
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.reply__thanks:focus { outline: none; }
+
+@media (max-width: 767px) {
+  .reply { padding: 64px 16px; }
+  .reply__card { padding: 24px; }
+}
+
+/* ---------- The reply and seating pages ---------- */
+
+.masthead {
+  display: flex;
+  justify-content: center;
+  padding: 40px 6vw 0;
+}
+
+.home {
+  font-weight: 400;
+  font-size: 2rem;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.home__amp { letter-spacing: 0; }
+
+.home:focus-visible { outline: 1px solid var(--ink); outline-offset: 8px; }
+
+/* ---------- Le plan de table: a seating chart, one long table drawn down the page ---------- */
+
+.seating {
+  --table: 72px;                         /* width of the table */
+  --plate: 16px;
+  --row: 56px;
+  display: grid;
+  justify-items: center;
+  gap: 48px;
+  padding: 56px 6vw 120px;
+}
+
+.seating__head {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.seating__heading {
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.seating__note {
+  margin: -8px 0 0;
+  font-size: 0.9375rem;
+  color: var(--gray);
+}
+
+.seating__find {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(100%, 20rem);
+  margin-top: 16px;
+}
+
+.seating__find[hidden] { display: none; }
+.seating__find .field { width: 100%; text-align: center; }
+.seating__find .field__input { text-align: center; }
+.seating__find .field__input::-webkit-search-cancel-button { display: none; }
+
+.seating__result {
+  min-height: 3.2em;
+  max-width: 28ch;
+  margin: 0;
+  font-size: 0.9375rem;
+  text-wrap: balance;
+}
+
+.plan {
+  position: relative;
+  width: min(100%, 44rem);
+}
+
+.plan[hidden] { display: none; }
+
+.table__top {                            /* the long table, seen from above */
+  position: absolute;
+  top: -24px;
+  bottom: -24px;
+  left: 50%;
+  width: var(--table);
+  border: 1px solid var(--rule);
+  translate: -50% 0;
+}
+
+.table {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seat-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--table) minmax(0, 1fr);
+  align-items: center;
+  min-height: var(--row);
+}
+
+.seat-row > :first-child { grid-column: 1; }
+.seat-row > :nth-child(2) { grid-column: 3; }
+
+.place {
+  position: relative;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--ink);
+  transition: color 0.3s ease;
+}
+
+.place--a { padding-right: 24px; text-align: right; }
+.place--b { padding-left: 24px; text-align: left; }
+
+.place::after {                          /* the plate, on the table edge */
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: var(--plate);
+  height: var(--plate);
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  translate: 0 -50%;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.place--a::after { right: calc(-1 * var(--plate) - 8px); }
+.place--b::after { left: calc(-1 * var(--plate) - 8px); }
+
+.place--couple {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.table.has-found .place { color: var(--gray); }
+.table.has-found .place.is-near { color: var(--ink); }
+.table.has-found .place.is-found { color: var(--ink); }
+
+.place.is-found::after {
+  border-color: var(--ink);
+  background-color: var(--ink);
+}
+
+@media (max-width: 767px) {
+  .seating { --table: 48px; --plate: 12px; --row: 48px; gap: 40px; padding: 40px 16px 96px; }
+  .place { font-size: 0.8125rem; }
+  .place--a { padding-right: 16px; }
+  .place--b { padding-left: 16px; }
+  .place--a::after { right: calc(-1 * var(--plate) - 6px); }
+  .place--b::after { left: calc(-1 * var(--plate) - 6px); }
+  .place--couple { font-size: 1.375rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .place, .place::after { transition: none; }
+}
+
+/* ---------- Reply page ---------- */
+
+.subpage .reply { min-height: calc(100svh - 80px); padding-top: 48px; }
+
+.reply__back { pointer-events: auto; }   /* its box lets clicks through to the card; the link itself is clickable */
+.reply__back[hidden] { display: none; }
+
+/* ---------- Closing ---------- */
+
+.closing {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 24px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 6rem 8vw;
+  text-align: center;
+}
+
+.closing__line {
+  max-width: 22ch;
+  margin: 0;
+  font-weight: 400;
+  font-size: clamp(1.25rem, 2.6vw, 2rem);
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+.closing__initials {
+  margin: 0;
+  padding: 0.1em 0.2em;                  /* keep the round letters inside the reveal */
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.2;
+  transform: rotate(-2deg);
+}
+
+/* ---------- Static layout: reduced motion, print, or without the animation library ---------- */
+
+.stage {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
+  grid-template-areas:
+    "names names"
+    "her   him"
+    "us    us"
+    "details details";
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  column-gap: clamp(1.25rem, 5vw, 4rem);
+  row-gap: clamp(2.5rem, 8vh, 5.5rem);
+  padding: clamp(4.5rem, 16vh, 10rem) 6vw clamp(3rem, 10vh, 7rem);
+}
+
+.polaroids { display: contents; }
+.names { grid-area: names; }
+.polaroid--her { grid-area: her; --w: clamp(120px, min(34vw, 46svh), 280px); transform: rotate(-4deg); }
+.polaroid--him { grid-area: him; --w: clamp(120px, min(34vw, 46svh), 280px); transform: rotate(3deg); }
+.polaroid--us { grid-area: us; --w: clamp(160px, min(64vw, 70svh), 360px); }   /* fits the screen height */
+.details { grid-area: details; width: min(100%, 36rem); }
+
+@media (max-width: 767px) {
+  .details { padding: 24px; }
+}
+
+@media (min-width: 768px) {
+  .details { width: min(100%, 44rem); }
+  .details__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; grid-auto-flow: row dense; }
+  html:not(.motion) .details__list .day-col-1 { grid-column: 1; }   /* Friday on the left, Saturday on the right */
+  html:not(.motion) .details__list .day-col-2 { grid-column: 2; }   /* (the animated card decides by its own width) */
+}
+
+.static .reveal { opacity: 0; transition: opacity 0.9s ease; }
+.static .reveal.is-visible { opacity: 1; }
+
+/* ---------- Motion layout: one pinned stage, scrubbed by scroll (screens only) ---------- */
+
+@media screen {
+  .motion .stage {
+    --w: clamp(150px, min(24vw, 40svh), 420px);
+    --info-scale: 0.92;
+    position: relative;
+    display: block;
+    height: 100vh;
+    height: 100svh;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .motion .names { position: absolute; top: 9svh; left: 4vw; right: 4vw; }
+
+  .motion .polaroids { display: block; position: absolute; inset: 0; }
+
+  .motion .polaroids .polaroid {
+    --w: inherit;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: none;
+    will-change: transform;
+  }
+
+  .motion .polaroid--her { z-index: 2; }
+  .motion .polaroid--him { z-index: 1; }
+  .motion .polaroid--us { z-index: 0; }  /* waits beneath the stack; moves to the front when it lands */
+  .motion .polaroid--us img { will-change: opacity, filter; }
+
+  .motion .scroll-cue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    position: absolute;
+    left: 50%;
+    bottom: 3svh;
+    min-height: 44px;
+    padding: 8px 16px;
+    cursor: pointer;
+    translate: -50% 0;
+  }
+
+  .motion .scroll-cue:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+  .motion .scroll-cue__arrow {           /* a balloon arrow: tap or click to glide to the next moment */
+    width: 32px;
+    height: 42px;
+    background: url("assets/balloon/arrow-down.webp") center / contain no-repeat;
+  }
+  .motion .scroll-cue span { display: inline-block; animation: drift 1.4s ease-in-out 6 alternate; }   /* three nudges, then still */
+
+  .motion .details {
+    container-type: inline-size;
+    position: absolute;
+    top: 50%;
+    left: 54vw;
+    width: min(40vw, 640px);
+    max-height: 88svh;
+    padding: clamp(24px, 4.5svh, 40px);   /* short laptop screens: every row still fits on the card */
+    overflow: hidden;
+    overflow: clip;                       /* not scrollable: the list only moves by transform */
+    pointer-events: none;
+  }
+
+
+  .motion .details__list { grid-template-columns: minmax(0, 1fr); row-gap: clamp(16px, 2.6svh, 24px); }
+  .motion .detail:first-child { padding-bottom: clamp(12px, 2.2svh, 24px); }
+  .motion .detail { pointer-events: none; }        /* clickable once the row has faded in */
+
+  @container (min-width: 380px) {
+    .motion .details__list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 3vw, 3rem); grid-auto-flow: row dense; }
+    .motion .details__list .day-col-1 { grid-column: 1; }
+    .motion .details__list .day-col-2 { grid-column: 2; }
+  }
+}
+
+/* Phones in portrait (and small, squarish windows). Keep in sync with MOBILE in main.js. */
+@media screen and (max-aspect-ratio: 4/5), screen and (max-width: 767px) and (max-aspect-ratio: 5/4) {
+  .motion .stage { --w: min(50vw, 25svh); --info-scale: 0.56; }
+  .motion .names { top: 6svh; }
+
+  .motion .details {
+    top: calc(10svh + var(--info-scale) * 1.196 * var(--w));   /* just below the scaled-down couple Polaroid */
+    bottom: calc(3svh + 80px);                                  /* the arrow sits below the card */
+    left: 6vw;
+    right: 6vw;
+    width: auto;
+    max-height: none;
+    padding: 24px;
+  }
+}
+
+@keyframes drift { from { transform: translateY(0); } to { transform: translateY(4px); } }   /* full contrast, gentle motion; even count ends at rest */
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue span { animation: none !important; }
+  .button { transition: none; }
+}
+
+/* ---------- Print: the static layout with everything visible ---------- */
+
+@media print {
+  body { opacity: 1 !important; animation: none !important; }
+  .pin-spacer { height: auto !important; padding: 0 !important; margin: 0 !important; }
+  .stage {
+    position: static !important;
+    inset: auto !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    transform: none !important;
+  }
+  .names, .polaroids, .polaroid, .polaroid__photo img, .polaroid__caption, .details, .details__list,
+  .detail, .detail > *, .closing__line, .closing__initials {
+    opacity: 1 !important;
+    visibility: visible !important;
+    clip-path: none !important;
+  }
+  .names, .polaroids, .polaroid--us, .details, .details__list, .detail, .closing__line { transform: none !important; }
+  .polaroid--her { transform: rotate(-4deg) !important; }
+  .polaroid--him { transform: rotate(3deg) !important; }
+  .polaroid__photo img { filter: none !important; }
+  .polaroid, .detail { break-inside: avoid; }
+  .closing { min-height: 0; }
+}
+
+/* ---------- Windows high contrast: keep the frames and the undeveloped square visible ---------- */
+
+@media (forced-colors: active) {
+  .polaroid { border: 1px solid CanvasText; }
+  .polaroid__photo { forced-color-adjust: none; }
+}
